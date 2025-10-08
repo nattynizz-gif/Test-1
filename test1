@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ร้านทำป้าย</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ร้านทำป้ายของเรา</h1>
+    <nav>
+      <a href="index.html">หน้าแรก</a>
+      <a href="products.html">สินค้า</a>
+      <a href="cart.html">ตะกร้า</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>ตัวอย่างงานป้าย</h2>
+    <div class="gallery">
+      <img src="sign1.jpg" alt="ป้ายไฟ LED">
+      <img src="sign2.jpg" alt="ป้ายไวนิล">
+      <img src="sign3.jpg" alt="ป้ายกล่องไฟ">
+    </div>
+  </section>
+
+  <footer>
+    <p>📞 089-xxx-xxxx | Line: @yourline</p>
+  </footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>สินค้า - ร้านทำป้าย</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="cart.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>สินค้า</h1>
+    <nav>
+      <a href="index.html">หน้าแรก</a>
+      <a href="products.html">สินค้า</a>
+      <a href="cart.html">ตะกร้า</a>
+    </nav>
+  </header>
+
+  <section class="products">
+    <div class="product">
+      <h3>ป้ายไฟ LED</h3>
+      <p>ราคา 1,500 บาท</p>
+      <button onclick="addToCart('ป้ายไฟ LED', 1500)">ใส่ตะกร้า</button>
+    </div>
+    <div class="product">
+      <h3>ป้ายไวนิล</h3>
+      <p>ราคา 500 บาท</p>
+      <button onclick="addToCart('ป้ายไวนิล', 500)">ใส่ตะกร้า</button>
+    </div>
+    <div class="product">
+      <h3>ป้ายกล่องไฟ</h3>
+      <p>ราคา 2,000 บาท</p>
+      <button onclick="addToCart('ป้ายกล่องไฟ', 2000)">ใส่ตะกร้า</button>
+    </div>
+  </section>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ตะกร้าสินค้า</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="cart.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>ตะกร้าสินค้า</h1>
+    <nav>
+      <a href="index.html">หน้าแรก</a>
+      <a href="products.html">สินค้า</a>
+      <a href="cart.html">ตะกร้า</a>
+    </nav>
+  </header>
+
+  <section>
+    <ul id="cartItems"></ul>
+    <p id="total"></p>
+  </section>
+
+  <section>
+    <h3>กรอกข้อมูลสั่งซื้อ</h3>
+    <form onsubmit="sendOrder(event)">
+      <input type="text" id="name" placeholder="ชื่อ" required><br>
+      <input type="tel" id="phone" placeholder="เบอร์โทร" required><br>
+      <textarea id="note" placeholder="รายละเอียดเพิ่มเติม"></textarea><br>
+      <button type="submit">ยืนยันสั่งซื้อ</button>
+    </form>
+  </section>
+</body>
+</html>
+body {
+  font-family: "Tahoma", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fafafa;
+  color: #333;
+}
+
+header {
+  background: #222;
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  margin: 0 10px;
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.products, .gallery {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+
+.product, .gallery img {
+  border: 1px solid #ddd;
+  padding: 15px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #218838;
+}
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("เพิ่มลงตะกร้าแล้ว!");
+}
+
+function showCart() {
+  const cartItems = document.getElementById("cartItems");
+  const total = document.getElementById("total");
+  if (!cartItems) return;
+
+  cartItems.innerHTML = "";
+  let sum = 0;
+  cart.forEach(item => {
+    let li = document.createElement("li");
+    li.textContent = `${item.name} - ${item.price} บาท`;
+    cartItems.appendChild(li);
+    sum += item.price;
+  });
+  total.textContent = "รวมทั้งหมด: " + sum + " บาท";
+}
+
+function sendOrder(e) {
+  e.preventDefault();
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let note = document.getElementById("note").value;
+
+  let order = {
+    customer: name,
+    phone: phone,
+    note: note,
+    cart: cart
+  };
+
+  alert("สั่งซื้อสำเร็จ! ทีมงานจะติดต่อกลับ\n\n" + JSON.stringify(order, null, 2));
+  localStorage.removeItem("cart");
+  cart = [];
+  location.href = "index.html";
+}
+
+document.addEventListener("DOMContentLoaded", showCart);
